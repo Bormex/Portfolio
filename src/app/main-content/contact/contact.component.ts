@@ -35,14 +35,14 @@ export class ContactComponent {
   activateBtn: boolean = false;
 
   @ViewChild('myCheckbox') myCheckbox!: MatCheckbox;
-  
+
   /**
   * Lifecycle hook that initializes component data from the data service.
   */
   ngOnInit() {
     this.daten = this.dataService.getJsonData();
   }
-  
+
   validDomains: Array<string> = [
     '.com',
     '.net',
@@ -112,7 +112,7 @@ export class ContactComponent {
   /**
   * Submits the form after validating all inputs.
   * Calls different submit handlers based on `mailTest`.
-  * 
+  *
   * @param ngForm - The Angular `NgForm` instance.
   */
   onSubmit(ngForm: NgForm) {
@@ -127,11 +127,11 @@ export class ContactComponent {
       this.checkValue(this.checked);
     }
   }
-  
+
   /**
   * Handles form submission when `mailTest` is false.
   * Sends data via POST and resets the form.
-  * 
+  *
   * @param ngForm - The Angular `NgForm` instance.
   */
   sendMail(ngForm: NgForm) {
@@ -150,7 +150,7 @@ export class ContactComponent {
   /**
   * Handles form reset when `mailTest` is true.
   * Resets inputs and checkbox states.
-  * 
+  *
   * @param ngForm - The Angular `NgForm` instance.
   */
   resetContactInputs(ngForm: NgForm) {
@@ -172,11 +172,12 @@ export class ContactComponent {
 
   /**
   * Validates the checkbox and updates states.
-  * 
+  *
   * @param checkbox - The checkbox input element.
   * @returns `true` if checked, else `false`.
   */
   checkValue(checkbox: any) {
+    debugger
     if (checkbox.checked == false || checkbox.checked == true) {
       this.checked = checkbox.checked
     };
@@ -192,7 +193,7 @@ export class ContactComponent {
 
   /**
   * Validates the name input.
-  * 
+  *
   * @param para - Current validation state.
   * @returns `true` if valid, else `false`.
   */
@@ -211,7 +212,7 @@ export class ContactComponent {
 
   /**
   * Validates the email input.
-  * 
+  *
   * @param para - Current validation state.
   * @returns `true` if valid, else `false`.
   */
@@ -237,7 +238,7 @@ export class ContactComponent {
 
   /**
   * Validates the message input.
-  * 
+  *
   * @param para - Current validation state.
   * @returns `true` if valid, else `false`.
   */

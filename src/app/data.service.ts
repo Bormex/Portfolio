@@ -65,14 +65,14 @@ export class DataService {
         title2: [
           'Looking for',
           'another skill'
-        ] 
+        ]
       },
       Projects: [
         {
           name: 'PokeDex',
           description:
             'Based on the PokéAPI a simple library that provides and catalogues pokemon information.',
-          languages: ['HTML', 'CSS', 'JavaScript', 'Api'],
+          languages: ['HTML', 'CSS', 'Angular', 'TypeScript', 'Api'],
           image: './../../../assets/img/notebook_Pokedex.png',
           livetest: 'https://niclas-holzhey.de/PokeDex',
           github: 'https://github.com/Bormex/PokeDex',
@@ -184,8 +184,8 @@ export class DataService {
     this.translateAboutMe(para);
     this.translatePageElements(para);
   }
-  
-  // translate the team partner comments 
+
+  // translate the team partner comments
   translateUserComments(para: string | null) {
     this.jsonData.Comments.forEach((comments) => {
       comments.comment = '';
@@ -215,7 +215,7 @@ export class DataService {
     this.jsonData.Portfolio.Projects.forEach((project) => {
       project.description = '';
     });
-    this.translatePrjctDescDe(para);    
+    this.translatePrjctDescDe(para);
     this.translatePrjctDescEn(para);
   }
   // translate the description of the projects to german
@@ -245,7 +245,7 @@ export class DataService {
     }
   }
 
-  // translation whole about me 
+  // translation whole about me
   translateAboutMe(para: string | null) {
     this.jsonData.AboutMe.subpoints.forEach((subpoint) => {
       subpoint.description = '';
@@ -253,7 +253,7 @@ export class DataService {
     this.translateAboutMeDe(para);
     this.translateAboutMeEn(para);
   }
-  // translation about me description in german 
+  // translation about me description in german
   translateAboutMeDe(para : string | null) {
     if (para == 'de') {
       this.getDeJson().then((data) =>
@@ -268,7 +268,7 @@ export class DataService {
       );
     }
   }
-  // translation about me description in english 
+  // translation about me description in english
   translateAboutMeEn(para : string | null) {
     if (para == 'en') {
       this.getEnJson().then((data) =>
@@ -301,7 +301,7 @@ export class DataService {
   // translation titles about & skills
   translateTitles(data: {
     AboutMe: { title: string };
-    Portfolio: { MySkills: {title2: any; lastSent: string; firstSent: string; title: string} }; 
+    Portfolio: { MySkills: {title2: any; lastSent: string; firstSent: string; title: string} };
     }) {
     this.jsonData.AboutMe.title = data.AboutMe.title; // title about me
     this.jsonData.Portfolio.MySkills.title = data.Portfolio.MySkills.title; // title myskills
@@ -333,7 +333,7 @@ export class DataService {
     this.translateVali(data);
     this.translateCheckbox(data);
   }
-  
+
   // translation all tag elements in contact exm. "h1"
   translateContact(data: { Contact: any }) {
     this.jsonData.Contact.title = data.Contact.title;
@@ -366,7 +366,7 @@ export class DataService {
     this.jsonData.Contact.Checkbox.textAfter = data.Contact.Checkbox.textAfter;
   }
 
-  // translation page elements of nav, titles, legal notice 
+  // translation page elements of nav, titles, legal notice
   translatePageElements(para: string | null) {
     this.translateDe(para);
     this.translateEn(para);
@@ -398,5 +398,5 @@ export class DataService {
         this.translateContactSec(data);
       });
     }
-  } 
+  }
 }
