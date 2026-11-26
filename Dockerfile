@@ -1,0 +1,12 @@
+# Schritt 1: Angular bauen
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# Schritt 2: Fertige Dateien in Nginx kopieren
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/portfolio/browser /usr/share/nginx/html

@@ -12,7 +12,14 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [MatCheckboxModule, CommonModule, FormsModule, AnimateOnScrollModule, MessagesModule, RouterLink],
+  imports: [
+    MatCheckboxModule,
+    CommonModule,
+    FormsModule,
+    AnimateOnScrollModule,
+    MessagesModule,
+    RouterLink,
+  ],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
@@ -23,7 +30,7 @@ export class ContactComponent {
   http = inject(HttpClient);
   messages!: Message[];
   contactSended: boolean = false;
-  popupDuration:number = 3500;
+  popupDuration: number = 3500;
   inputNameOk: boolean = false;
   inputEmailOk: boolean = false;
   inputMessageOk: boolean = false;
@@ -37,8 +44,8 @@ export class ContactComponent {
   @ViewChild('myCheckbox') myCheckbox!: MatCheckbox;
 
   /**
-  * Lifecycle hook that initializes component data from the data service.
-  */
+   * Lifecycle hook that initializes component data from the data service.
+   */
   ngOnInit() {
     this.daten = this.dataService.getJsonData();
   }
@@ -82,9 +89,9 @@ export class ContactComponent {
   };
 
   /**
-  * Enables or disables the submit button based on input and checkbox validation.
-  * @param para - Current checkbox state.
-  */
+   * Enables or disables the submit button based on input and checkbox validation.
+   * @param para - Current checkbox state.
+   */
   checkInputfields(para: boolean) {
     if (
       this.inputNameOk &&
@@ -99,7 +106,7 @@ export class ContactComponent {
   }
 
   post = {
-    endPoint: 'https://niclas-holzhey.de/sendMail.php',
+    endPoint: 'https://niclas-holzhey.com/sendMail.php',
     body: (payload: any) => JSON.stringify(payload),
     options: {
       headers: {
@@ -110,13 +117,18 @@ export class ContactComponent {
   };
 
   /**
-  * Submits the form after validating all inputs.
-  * Calls different submit handlers based on `mailTest`.
-  *
-  * @param ngForm - The Angular `NgForm` instance.
-  */
+   * Submits the form after validating all inputs.
+   * Calls different submit handlers based on `mailTest`.
+   *
+   * @param ngForm - The Angular `NgForm` instance.
+   */
   onSubmit(ngForm: NgForm) {
-    if (this.checkNameInput(this.inputName) && this.checkEmailInput(this.inputMail) && this.checkMsgInput(this.inputMessage) && this.checkValue(this.checked)) {
+    if (
+      this.checkNameInput(this.inputName) &&
+      this.checkEmailInput(this.inputMail) &&
+      this.checkMsgInput(this.inputMessage) &&
+      this.checkValue(this.checked)
+    ) {
       this.contactSended = true;
       this.messages = [{ severity: 'success', detail: 'Contact sended' }];
       this.sendMail(ngForm);
@@ -129,38 +141,39 @@ export class ContactComponent {
   }
 
   /**
-  * Handles form submission when `mailTest` is false.
-  * Sends data via POST and resets the form.
-  *
-  * @param ngForm - The Angular `NgForm` instance.
-  */
+   * Handles form submission when `mailTest` is false.
+   * Sends data via POST and resets the form.
+   *
+   * @param ngForm - The Angular `NgForm` instance.
+   */
   sendMail(ngForm: NgForm) {
-    this.http.post(this.post.endPoint, this.post.body(this.contactData))
-          .subscribe({
-            next: (response) => {
-              this.resetContactInputs(ngForm);
-            },
-            error: (error) => {
-              console.error(error);
-            },
-            complete: () => console.info('send post complete'),
-          });
+    this.http
+      .post(this.post.endPoint, this.post.body(this.contactData))
+      .subscribe({
+        next: (response) => {
+          this.resetContactInputs(ngForm);
+        },
+        error: (error) => {
+          console.error(error);
+        },
+        complete: () => console.info('send post complete'),
+      });
   }
 
   /**
-  * Handles form reset when `mailTest` is true.
-  * Resets inputs and checkbox states.
-  *
-  * @param ngForm - The Angular `NgForm` instance.
-  */
+   * Handles form reset when `mailTest` is true.
+   * Resets inputs and checkbox states.
+   *
+   * @param ngForm - The Angular `NgForm` instance.
+   */
   resetContactInputs(ngForm: NgForm) {
     // ngForm.resetForm();
     setTimeout(() => {
       this.contactSended = false;
     }, this.popupDuration);
-    this.contactData.name = "";
-    this.contactData.email = "";
-    this.contactData.message = "";
+    this.contactData.name = '';
+    this.contactData.email = '';
+    this.contactData.message = '';
     this.checkboxOk = false;
     this.inputNameOk = false;
     this.inputEmailOk = false;
@@ -171,16 +184,16 @@ export class ContactComponent {
   }
 
   /**
-  * Validates the checkbox and updates states.
-  *
-  * @param checkbox - The checkbox input element.
-  * @returns `true` if checked, else `false`.
-  */
+   * Validates the checkbox and updates states.
+   *
+   * @param checkbox - The checkbox input element.
+   * @returns `true` if checked, else `false`.
+   */
   checkValue(checkbox: any) {
-    debugger
+    debugger;
     if (checkbox.checked == false || checkbox.checked == true) {
-      this.checked = checkbox.checked
-    };
+      this.checked = checkbox.checked;
+    }
     this.checkInputfields(this.checkboxOk);
     if (this.checked == true) {
       this.checkboxOk = false;
@@ -192,11 +205,11 @@ export class ContactComponent {
   }
 
   /**
-  * Validates the name input.
-  *
-  * @param para - Current validation state.
-  * @returns `true` if valid, else `false`.
-  */
+   * Validates the name input.
+   *
+   * @param para - Current validation state.
+   * @returns `true` if valid, else `false`.
+   */
   checkNameInput(para: boolean): boolean {
     if (this.contactData.name.length >= 3) {
       this.inputName = false;
@@ -211,18 +224,18 @@ export class ContactComponent {
   }
 
   /**
-  * Validates the email input.
-  *
-  * @param para - Current validation state.
-  * @returns `true` if valid, else `false`.
-  */
+   * Validates the email input.
+   *
+   * @param para - Current validation state.
+   * @returns `true` if valid, else `false`.
+   */
   checkEmailInput(para: boolean): boolean {
     if (
       this.contactData.email.length > 3 &&
       this.contactData.email.match(this.validMail) &&
       this.contactData.email.includes('@') &&
       this.validDomains.some((domains) =>
-        this.contactData.email.includes(domains)
+        this.contactData.email.includes(domains),
       )
     ) {
       this.inputMail = false;
@@ -237,11 +250,11 @@ export class ContactComponent {
   }
 
   /**
-  * Validates the message input.
-  *
-  * @param para - Current validation state.
-  * @returns `true` if valid, else `false`.
-  */
+   * Validates the message input.
+   *
+   * @param para - Current validation state.
+   * @returns `true` if valid, else `false`.
+   */
   checkMsgInput(para: boolean): boolean {
     if (this.contactData.message.length > 3) {
       this.inputMessage = false;
