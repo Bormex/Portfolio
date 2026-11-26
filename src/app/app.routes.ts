@@ -4,7 +4,9 @@ import { ImprintComponent } from './imprint/imprint.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 export const routes: Routes = [
-  {path: '', component: MainContentComponent},
-  {path: 'imprint', component: ImprintComponent},
-  {path: 'privacyPolicy', component: PrivacyPolicyComponent}
+  { path: '', component: MainContentComponent },
+  { path: 'imprint', component: ImprintComponent },
+  { path: 'privacyPolicy', component: PrivacyPolicyComponent },
+  // (also known as a "wildcard" redirect)
+  { path: '**', redirectTo: '' },
 ];
