@@ -6,7 +6,7 @@
     "aboutMe": "About Me",
     "skills": "Skills"
   },
-  
+
   "Contact": {
     "title": "Contact",
     "subtitle": "Got a Problem!",
@@ -36,10 +36,7 @@
       "title": "My Skills",
       "firstSent": "These are the technologies and skills I’ve worked with so far.",
       "lastSent": "Im always excited to explore new technologies and frameworks – learning and adapting quickly is one of my strengths.",
-      "title2": [
-        "Looking for",
-        "another skill"
-      ] 
+      "title2": ["Looking for", "another skill"]
     },
 
     "Projects": [
@@ -54,11 +51,15 @@
       {
         "name": "El Pollo Loco",
         "description": "El Pollo Loco is a run-and-jump game where players face chickens as enemies, with a rooster as the final boss."
+      },
+      {
+        "name": "Fun Force 1",
+        "description": "A responsive business website for an event rental service, designed to showcase rental products and provide an intuitive customer inquiry experience."
       }
     ]
   },
 
-  "LandingPage": { 
+  "LandingPage": {
     "article": "I am",
     "job": "FRONTEND DEVELOPER",
     "scroll": "down"
@@ -68,15 +69,16 @@
     "title": "About Me",
     "description": "I started programming because I find it fascinating how you can use code to create your own solutions and automate processes.",
     "subpoints": [
-    {
-      "description": "I'm from Lutherstadt Wittenberg and enjoy working on-site so I can interact with colleagues face-to-face."
-    }, 
-    {
-      "description": "I'm very open to new technologies and always motivated to develop my skills."
-    },
-    {
-      "description": "I approach problems creatively and analytically, exploring different approaches to solving problems and then systematically choosing the most effective one."
-    }]
+      {
+        "description": "I'm from Lutherstadt Wittenberg and enjoy working on-site so I can interact with colleagues face-to-face."
+      },
+      {
+        "description": "I'm very open to new technologies and always motivated to develop my skills."
+      },
+      {
+        "description": "I approach problems creatively and analytically, exploring different approaches to solving problems and then systematically choosing the most effective one."
+      }
+    ]
   },
 
   "Comments": [

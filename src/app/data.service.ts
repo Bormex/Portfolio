@@ -36,7 +36,8 @@ export class DataService {
     Contact: {
       title: 'Contact',
       subtitle: 'Got a Problem!',
-      subdescription: 'Im looking for exciting web development projects, especially with Angular and TypeScript. I bring clean code, initiative, and a strong team spirit – feel free to reach out if you need support!',
+      subdescription:
+        'Im looking for exciting web development projects, especially with Angular and TypeScript. I bring clean code, initiative, and a strong team spirit – feel free to reach out if you need support!',
       subAnecdote: 'Need a Frontend developer?',
       subAnecdoteContact: 'Contact me!',
       placeholder: {
@@ -60,12 +61,11 @@ export class DataService {
         'Explore a selection of my work here - Interact with projects to see my skills in action.',
       MySkills: {
         title: 'My Skills',
-        firstSent: 'These are the technologies and skills I’ve worked with so far.',
-        lastSent: 'Im always excited to explore new technologies and frameworks – learning and adapting quickly is one of my strengths.',
-        title2: [
-          'Looking for',
-          'another skill'
-        ]
+        firstSent:
+          'These are the technologies and skills I’ve worked with so far.',
+        lastSent:
+          'Im always excited to explore new technologies and frameworks – learning and adapting quickly is one of my strengths.',
+        title2: ['Looking for', 'another skill'],
       },
       Projects: [
         {
@@ -74,8 +74,8 @@ export class DataService {
             'Based on the PokéAPI a simple library that provides and catalogues pokemon information.',
           languages: ['HTML', 'CSS', 'Angular', 'TypeScript', 'Api'],
           image: './../../../assets/img/notebook_Pokedex.png',
-          livetest: 'https://niclas-holzhey.de/PokeDex',
-          github: 'https://github.com/Bormex/PokeDex',
+          livetest: 'https://niclas-holzhey.com/projekte/pokedex/',
+          github: 'https://github.com/Bormex/PokeDex---Angular',
         },
         {
           name: 'Join',
@@ -83,7 +83,7 @@ export class DataService {
             'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
           languages: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
           image: './../../../assets/img/notebook_Join.png',
-          livetest: 'https://niclas-holzhey.de/Join/login',
+          livetest: 'https://niclas-holzhey.com/projekte/join/login.html',
           github: 'https://github.com/Bormex/Join',
         },
         {
@@ -92,25 +92,25 @@ export class DataService {
             'El Pollo Loco is a run-and-jump game where players face chickens as enemies, with a rooster as the final boss.',
           languages: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
           image: './../../../assets/img/notebook_Pollo_loco.png',
-          livetest: 'https://niclas-holzhey.de/El-Pollo-Loco',
+          livetest: 'https://niclas-holzhey.com/projekte/el-pollo-loco',
           github: 'https://github.com/Bormex/El-Pollo-Loco',
         },
-        // {
-        //   name: 'DaBubble',
-        //   description:
-        //     'A project I created to improve teamwork and project management.',
-        //   languages: [
-        //     'HTML',
-        //     'SASS',
-        //     'JavaScript',
-        //     'Angular',
-        //     'Typescript',
-        //     'Firestore',
-        //   ],
-        //   image: './../../../assets/img/notebook_Dabubble.png',
-        //   livetest: 'https://YouTube.de',
-        //   github: 'www.github.com',
-        // },
+        {
+          name: 'Fun Force 1',
+          description:
+            'A responsive business website for an event rental service, designed to showcase rental products and provide an intuitive customer inquiry experience.',
+          languages: [
+            'HTML',
+            'SCSS',
+            'Angular',
+            'TypeScript',
+            'PrimeNG',
+            'Tailwind CSS',
+            'PHP',
+          ],
+          image: './../../../assets/img/notebook_funforce1.png',
+          livetest: 'https://funforce1.de/',
+        },
       ],
     },
     LandingPage: {
@@ -121,7 +121,10 @@ export class DataService {
     Links: [
       { image: 'github', path: 'https://github.com/Bormex' },
       { image: 'mail', path: '#contact' },
-      { image: 'linkedIn', path: 'https://de.linkedin.com/in/niclas-holzhey-648365334' },
+      {
+        image: 'linkedIn',
+        path: 'https://de.linkedin.com/in/niclas-holzhey-648365334',
+      },
     ],
     Skills: [
       { name: 'HTML', image: 'html' },
@@ -161,7 +164,8 @@ export class DataService {
     Comments: [
       {
         author: 'Stephen',
-        comment: 'Niclas questions were often very focused and practical, indicating that he doesnt just apply theoretical knowledge but actively solves real problems within the project context.',
+        comment:
+          'Niclas questions were often very focused and practical, indicating that he doesnt just apply theoretical knowledge but actively solves real problems within the project context.',
         image: './../../../../assets/img/teampartner/ScStephen.png',
       },
       // {
@@ -193,19 +197,19 @@ export class DataService {
     this.translateUserCommentsIf(para);
   }
   // translate the team partner comments in german || english
-  translateUserCommentsIf(para : string | null) {
+  translateUserCommentsIf(para: string | null) {
     if (para == 'de') {
       this.getDeJson().then((data) =>
         data.Comments.forEach((projectDeVersion: any, index: number) => {
           this.jsonData.Comments[index].comment = projectDeVersion.comment;
-        })
+        }),
       );
     }
     if (para == 'en') {
       this.getEnJson().then((data) =>
         data.Comments.forEach((projectDeVersion: any, index: number) => {
           this.jsonData.Comments[index].comment = projectDeVersion.comment;
-        })
+        }),
       );
     }
   }
@@ -219,28 +223,28 @@ export class DataService {
     this.translatePrjctDescEn(para);
   }
   // translate the description of the projects to german
-  translatePrjctDescDe(para : string | null) {
+  translatePrjctDescDe(para: string | null) {
     if (para == 'de') {
       this.getDeJson().then((data) =>
         data.Portfolio.Projects.forEach(
           (projectDeVersion: any, index: number) => {
             this.jsonData.Portfolio.Projects[index].description =
               projectDeVersion.description;
-          }
-        )
+          },
+        ),
       );
     }
   }
   // translate the description of the projects to english
-  translatePrjctDescEn(para : string | null) {
+  translatePrjctDescEn(para: string | null) {
     if (para == 'en') {
       this.getEnJson().then((data) =>
         data.Portfolio.Projects.forEach(
           (projectDeVersion: any, index: number) => {
             this.jsonData.Portfolio.Projects[index].description =
               projectDeVersion.description;
-          }
-        )
+          },
+        ),
       );
     }
   }
@@ -254,7 +258,7 @@ export class DataService {
     this.translateAboutMeEn(para);
   }
   // translation about me description in german
-  translateAboutMeDe(para : string | null) {
+  translateAboutMeDe(para: string | null) {
     if (para == 'de') {
       this.getDeJson().then((data) =>
         data.AboutMe.subpoints.forEach(
@@ -263,13 +267,13 @@ export class DataService {
               subpointDeVersion.description;
             this.jsonData.AboutMe.description = '';
             this.jsonData.AboutMe.description = data.AboutMe.description;
-          }
-        )
+          },
+        ),
       );
     }
   }
   // translation about me description in english
-  translateAboutMeEn(para : string | null) {
+  translateAboutMeEn(para: string | null) {
     if (para == 'en') {
       this.getEnJson().then((data) =>
         data.AboutMe.subpoints.forEach(
@@ -278,8 +282,8 @@ export class DataService {
               subpointEnVersion.description;
             this.jsonData.AboutMe.description = '';
             this.jsonData.AboutMe.description = data.AboutMe.description;
-          }
-        )
+          },
+        ),
       );
     }
   }
@@ -293,7 +297,7 @@ export class DataService {
   translateLegalN(data: {
     Legalnotice: string;
     Portfolio: { information: string };
-    }) {
+  }) {
     this.jsonData.Legalnotice = data.Legalnotice;
     this.jsonData.Portfolio.information = data.Portfolio.information;
   }
@@ -301,14 +305,25 @@ export class DataService {
   // translation titles about & skills
   translateTitles(data: {
     AboutMe: { title: string };
-    Portfolio: { MySkills: {title2: any; lastSent: string; firstSent: string; title: string} };
-    }) {
+    Portfolio: {
+      MySkills: {
+        title2: any;
+        lastSent: string;
+        firstSent: string;
+        title: string;
+      };
+    };
+  }) {
     this.jsonData.AboutMe.title = data.AboutMe.title; // title about me
     this.jsonData.Portfolio.MySkills.title = data.Portfolio.MySkills.title; // title myskills
-    this.jsonData.Portfolio.MySkills.firstSent = data.Portfolio.MySkills.firstSent;
-    this.jsonData.Portfolio.MySkills.lastSent = data.Portfolio.MySkills.lastSent;
-    this.jsonData.Portfolio.MySkills.title2[0] = data.Portfolio.MySkills.title2[0];
-    this.jsonData.Portfolio.MySkills.title2[1] = data.Portfolio.MySkills.title2[1];
+    this.jsonData.Portfolio.MySkills.firstSent =
+      data.Portfolio.MySkills.firstSent;
+    this.jsonData.Portfolio.MySkills.lastSent =
+      data.Portfolio.MySkills.lastSent;
+    this.jsonData.Portfolio.MySkills.title2[0] =
+      data.Portfolio.MySkills.title2[0];
+    this.jsonData.Portfolio.MySkills.title2[1] =
+      data.Portfolio.MySkills.title2[1];
   }
 
   // translation navbar links
@@ -320,7 +335,7 @@ export class DataService {
   // translation job, scroll down, artikel "I am"
   translateLandingP(data: {
     LandingPage: { article: string; job: string; scroll: string };
-   }) {
+  }) {
     this.jsonData.LandingPage.article = data.LandingPage.article;
     this.jsonData.LandingPage.job = data.LandingPage.job;
     this.jsonData.LandingPage.scroll = data.LandingPage.scroll;
@@ -373,21 +388,21 @@ export class DataService {
   }
 
   // translation of all details into english
-  translateEn(para : string | null) {
+  translateEn(para: string | null) {
     if (para == 'en') {
-     this.getEnJson().then((data) => {
-       this.translateLandingP(data);
-       this.translateNav(data);
-       this.translateTitles(data);
-       this.translateLegalN(data);
-       this.translateLastProj(data);
-       this.translateContactSec(data);
-     });
-   }
+      this.getEnJson().then((data) => {
+        this.translateLandingP(data);
+        this.translateNav(data);
+        this.translateTitles(data);
+        this.translateLegalN(data);
+        this.translateLastProj(data);
+        this.translateContactSec(data);
+      });
+    }
   }
 
   // translation of all details into german
-  translateDe(para : string | null) {
+  translateDe(para: string | null) {
     if (para == 'de') {
       this.getDeJson().then((data) => {
         this.translateLandingP(data);
